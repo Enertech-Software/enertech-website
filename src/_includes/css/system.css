@@ -167,6 +167,9 @@
 /* on a white section, tint the card so its edge shows */
 .h2 + .testimonial-wrap { margin-top: 48px; }
 .testimonial-wrap--tint .testimonial-content { background: var(--canvas); }
+/* no photo of the site: one full-width text card */
+.testimonial-wrap--text { grid-template-columns: 1fr; }
+.testimonial-wrap--text .body-md { max-width: 68ch; }
 @media (max-width: 1024px) { .testimonial-wrap { grid-template-columns: 1fr; } }
 @media (max-width: 680px) {
   .testimonial-photo-wrap { min-height: 300px; }
