@@ -1,0 +1,16 @@
+/* ── CAN / CANNOT TABLE ── */
+.split-table { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 2em 0; }
+.split-col { border-radius: var(--r-md); padding: 24px; }
+.split-col--can { background: #F0FDF4; }
+.split-col--cannot { background: #FEF2F2; }
+.split-col-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+.split-col--can .split-col-title { color: #166534; }
+.split-col--cannot .split-col-title { color: #991B1B; }
+.split-col ul { padding-left: 1.25em; margin: 0; }
+.split-col li { font-size: 0.9rem; line-height: 1.65; margin-bottom: 0.4em; }
+.split-col--can li { color: #14532D; }
+.split-col--cannot li { color: #7F1D1D; }
+
+@media (max-width: 900px) {
+  .split-table { grid-template-columns: 1fr; }
+}

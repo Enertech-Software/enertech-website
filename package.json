@@ -1,0 +1,16 @@
+{
+  "name": "enertech-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "check": "node scripts/check.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0"
+  }
+}

@@ -1,0 +1,297 @@
+.h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+a { color: inherit; text-decoration: none; }
+
+/* ── HERO ── */
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; }
+
+.market-card.featured { grid-column: span 2; }
+
+/* Hero right: corridor visual */
+.hero-right {
+  background: var(--canvas-dark);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  padding: 5rem 3rem;
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('/assets/hero-bg.webp') center/cover no-repeat;
+  opacity: 0.08;
+}
+
+/* ── CORRIDOR MAP ── */
+.corridor {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 360px;
+  padding: 2rem 0;
+}
+.corridor-spine {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 1px; background: rgba(255,255,255,0.12);
+  transform: translateX(-50%);
+}
+.corridor-cities {
+  display: flex; flex-direction: column; gap: 0;
+  position: relative; z-index: 1;
+}
+.corridor-city {
+  display: grid; align-items: center;
+  position: relative;
+  padding: 0.55rem 0;
+}
+
+/* Cities alternate left/right */
+.corridor-city.left {
+  grid-template-columns: 1fr auto;
+  text-align: right;
+  padding-right: calc(50% + 1.5rem);
+}
+.corridor-city.right {
+  grid-template-columns: auto 1fr;
+  text-align: left;
+  padding-left: calc(50% + 1.5rem);
+}
+.corridor-city-name {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.95rem; font-weight: 500;
+  white-space: nowrap;
+}
+.corridor-city.anchor .corridor-city-name {
+  color: #fff; font-weight: 700;
+}
+
+/* Center dot */
+.corridor-city::before {
+  content: '';
+  position: absolute; left: 50%; top: 50%;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transform: translate(-50%, -50%);
+}
+.corridor-city.anchor::before {
+  width: 11px; height: 11px;
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.12);
+}
+
+/* Connector line from dot to name */
+.corridor-city.left .corridor-tick {
+  display: block; height: 1px; background: rgba(255,255,255,0.12);
+  width: 1rem; position: absolute;
+  right: calc(50% + 3.5px); top: 50%;
+}
+.corridor-city.right .corridor-tick {
+  display: block; height: 1px; background: rgba(255,255,255,0.12);
+  width: 1rem; position: absolute;
+  left: calc(50% + 3.5px); top: 50%;
+}
+.corridor-label {
+  display: flex; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.62);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 1rem 0;
+  justify-content: center;
+}
+.corridor-label .rule { width: 20px; height: 1px; background: rgba(255,255,255,0.2); }
+
+/* ── STATS BAND ── */
+.stats-band {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 56px var(--gutter);
+}
+.stats-inner {
+  max-width: calc(var(--max) - 2 * var(--gutter)); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+.stat-cell {
+  background: var(--surface); padding: 2rem 2.5rem;
+  display: flex; flex-direction: column; gap: 0.3rem;
+}
+.stat-num {
+  font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 900;
+  letter-spacing: -0.04em; line-height: 1;
+  color: var(--ink);
+}
+.stat-label { font-size: 0.85rem; color: var(--secondary); font-weight: 500; }
+
+/* ── LAYOUT ── */
+
+/* ── LIVE CHARGER MAP ── */
+.charger-map {
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface);
+  line-height: 0;
+}
+.charger-map iframe { display: block; width: 100%; height: 600px; }
+
+@media (max-width: 720px) {
+  .charger-map iframe { height: 460px; }
+}
+
+/* ── CITY MARKETS ── */
+.markets-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+.market-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.market-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.market-card-body { padding: 1.75rem 2rem; }
+.market-photo {
+  width: 100%; height: 160px;
+  object-fit: cover; object-position: center;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+.market-card:hover .market-photo { transform: scale(1.03); }
+.market-card.featured {
+  background: var(--canvas-dark); border-color: var(--border-dark);
+}
+.market-name {
+  font-size: 1.25rem; font-weight: 800; letter-spacing: -0.015em;
+  margin-bottom: 0.35rem; color: var(--ink);
+}
+.market-card.featured .market-name { color: #fff; }
+.market-desc { font-size: 0.88rem; color: var(--secondary); line-height: 1.55; margin-bottom: 1.25rem; }
+.market-card.featured .market-desc { color: rgba(255,255,255,0.78); }
+.market-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.market-tag {
+  background: var(--canvas); border: 1px solid var(--border);
+  border-radius: 100px; padding: 0.25rem 0.7rem;
+  font-size: 0.75rem; font-weight: 600; color: var(--secondary);
+}
+.market-card.featured .market-tag {
+  background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.80);
+}
+.xcel-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 100px; padding: 0.25rem 0.7rem;
+  font-size: 0.72rem; font-weight: 700; color: var(--secondary);
+  letter-spacing: 0.04em;
+}
+.market-card.featured .xcel-badge {
+  background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.75);
+}
+.xcel-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* ── XCEL TERRITORY ── */
+.xcel-section { background: var(--canvas-dark); padding: 7rem 2rem; }
+.xcel-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.xcel-label { color: rgba(255,255,255,0.68); }
+.xcel-label .rule { background: rgba(255,255,255,0.3); }
+.xcel-title { color: #fff; margin-top: 0.5rem; }
+.xcel-body { color: rgba(255,255,255,0.80); font-size: 1.05rem; line-height: 1.7; margin: 1rem 0 1.5rem; }
+.xcel-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: rgba(255,255,255,0.8); font-weight: 500;
+  border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 0.1rem;
+  font-size: 0.9rem; transition: all 0.2s;
+}
+.xcel-link:hover { color: #fff; border-color: rgba(255,255,255,0.75); }
+.xcel-cities {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+}
+.xcel-city {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-md); padding: 0.875rem 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.xcel-city-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.4); flex-shrink: 0;
+}
+.xcel-city-name { color: rgba(255,255,255,0.75); font-size: 0.9rem; font-weight: 500; }
+.xcel-city-note { color: rgba(255,255,255,0.62); font-size: 0.78rem; }
+
+/* ── WHY LOCAL ── */
+.local-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: start; margin-top: 3.5rem;
+}
+.local-table {
+  width: 100%; border-collapse: collapse; min-width: 480px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+.local-table thead { background: var(--ink); }
+.local-table th {
+  padding: 16px 20px; text-align: left;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #F9FAFB;
+}
+.local-table thead th:nth-child(2) { background: rgba(255,255,255,0.07); }
+.local-table tbody tr { border-bottom: 1px solid var(--border); }
+.local-table tbody tr:last-child { border-bottom: none; }
+.local-table tbody tr:nth-child(even) { background: var(--canvas); }
+.local-table td {
+  padding: 14px 20px; font-size: 0.9rem; line-height: 1.5; vertical-align: top;
+  color: var(--secondary);
+}
+.local-table td:first-child { font-weight: 600; color: var(--ink); }
+.td-good { color: var(--ink); font-weight: 600; }
+.td-bad { color: var(--secondary); }
+.local-points { display: flex; flex-direction: column; gap: 1.75rem; }
+.local-point { display: flex; gap: 1.25rem; align-items: flex-start; }
+.local-point-icon {
+  width: 44px; height: 44px; border-radius: var(--r-md);
+  background: var(--canvas); border: 1px solid var(--border-mid);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink); flex-shrink: 0;
+}
+.local-point-title { font-weight: 700; margin-bottom: 0.25rem; }
+.local-point-body { font-size: 0.9rem; color: var(--secondary); line-height: 1.65; }
+
+/* ── NOT COVERED ── */
+.not-covered {
+  background: var(--surface); padding: 56px var(--gutter);
+  border-top: 1px solid var(--border);
+}
+.not-covered-inner {
+  max-width: calc(var(--max) - 2 * var(--gutter)); margin: 0 auto;
+  display: flex; gap: 3rem; align-items: center;
+}
+.not-covered-text { flex: 1; }
+.not-covered-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.not-covered-body { font-size: 0.92rem; color: var(--secondary); line-height: 1.65; }
+
+/* ── CTA ── */
+
+/* ── REVEAL ── */
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .market-card.featured { grid-column: 1 / -1; }
+  .hero-right { min-height: 60vh; }
+  .markets-grid { grid-template-columns: 1fr 1fr; }
+  .xcel-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .local-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .hero-right { padding: 3rem 1.5rem; }
+  .markets-grid { grid-template-columns: 1fr; }
+  .not-covered-inner { flex-direction: column; gap: 1.5rem; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .xcel-cities { grid-template-columns: 1fr; }
+  .corridor { max-width: 280px; }
+}

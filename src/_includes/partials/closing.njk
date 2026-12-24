@@ -1,0 +1,22 @@
+  <section class="closing" aria-labelledby="closing-heading">
+    {%- if cta.photo %}
+    <div class="closing-bg"><img src="{{ cta.photo }}" alt="" loading="lazy" /></div>
+    {%- endif %}
+    <div class="wrap">
+      {%- if cta.label %}
+      <p class="label reveal">{{ cta.label }}</p>
+      {%- endif %}
+      <h2 class="h2 reveal reveal-d1" id="closing-heading">{{ cta.heading }}</h2>
+      <p class="body-lg reveal reveal-d2">{{ cta.text }}</p>
+      <div class="closing-actions reveal reveal-d3">
+        <a href="/assessment" class="btn btn-white">
+          {{ cta.button or "Get a free property assessment" }}
+          <span class="btn-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        {%- if cta.secondUrl %}
+        <a href="{{ cta.secondUrl }}" class="btn btn-ghost">{{ cta.secondText }}</a>
+        {%- endif %}
+      </div>
+      <p class="risk reveal reveal-d4">{{ cta.note }}</p>
+    </div>
+  </section>
