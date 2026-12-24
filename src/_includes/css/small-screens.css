@@ -1,0 +1,11 @@
+/* Loads last: small-screen safety net shared by every page. */
+
+@media (max-width: 680px) {
+  .btn { white-space: normal; max-width: 100%; }
+  .hero-grid > *, .local-grid > *, .replacement-split > *, .model-grid > *,
+  .service-split > *, .segments-grid > *, .bento > * { min-width: 0; }
+}
+
+@media (max-width: 400px) {
+  .stat-cell { padding: 32px 22px; }
+}

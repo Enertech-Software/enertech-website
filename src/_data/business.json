@@ -1,0 +1,72 @@
+{
+  "@type": "LocalBusiness",
+  "name": "Enertech",
+  "description": "Enertech installs, owns, and operates the Enertech Charging Network — EV charging infrastructure at Colorado condo and HOA communities, apartment and multifamily properties, community hubs (churches, schools, community centers, and civic sites), and workplaces — at zero upfront cost. Sites earn a monthly revenue share.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Enertech Charging Network"
+  },
+  "url": "https://www.enertech.energy",
+  "telephone": "+1-877-326-7783",
+  "email": "ev@enertech.energy",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Fort Collins",
+    "addressRegion": "CO",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    "Fort Collins, CO",
+    "Loveland, CO",
+    "Greeley, CO",
+    "Boulder, CO",
+    "Denver, CO",
+    "Colorado Springs, CO"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/enertech-energy/"
+  ],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:00",
+    "closes": "17:00"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "EV Charging Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Zero-Cost EV Charging Installation",
+          "description": "Enertech installs and operates Level 2 and DC fast chargers at condo and HOA communities, apartment and multifamily properties, community hubs, and workplaces with no upfront cost to the property."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Community Hub DC Fast Charging",
+          "description": "Enertech funds, installs, and operates DC fast charging at Colorado community hubs — churches and places of worship, community and recreation centers, schools, nonprofits, and civic sites — at zero cost, with a revenue share to the organization. Workplace and commercial sites are served under the same model."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "EV Charging Revenue Share",
+          "description": "Properties earn a monthly revenue share from charging sessions managed by Enertech."
+        }
+      }
+    ]
+  },
+  "@id": "https://www.enertech.energy/#business"
+}

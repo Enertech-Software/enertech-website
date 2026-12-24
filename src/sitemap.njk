@@ -1,0 +1,14 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+layout: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all | indexable %}
+  <url>
+    <loc>{{ site.url }}{{ item.url | cleanUrl }}</loc>
+    <lastmod>{{ item.data.modified }}</lastmod>
+  </url>
+{%- endfor %}
+</urlset>

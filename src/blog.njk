@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: "EV charging blog for Colorado properties"
+description: "Plain-language guides to EV charging for Colorado condos, HOAs, apartments, community hubs, and workplaces: grants, rebates, building codes, and costs."
+modified: "2026-12-23"
+cta:
+  heading: "Ready to add EV charging at zero cost?"
+  text: "We cover hardware, installation, and ongoing management. Your property earns a monthly revenue share — no upfront investment, no maintenance headaches."
+  secondText: "How the model works"
+  secondUrl: /how-it-works
+  note: "No obligation. We'll tell you honestly if it's not the right fit for your property."
+---
+  <!-- BLOG HERO -->
+  <section class="hero blog-hero" aria-label="Blog hero">
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          Resources
+        </div>
+        <h1 class="h1 reveal reveal-d1">EV charging<br>insights.</h1>
+        <p class="body-lg reveal reveal-d2">Practical guides on Colorado EV incentives, charging requirements, and what actually works for the HOA boards, property managers, community organizations, and employers evaluating their options.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG GRID -->
+  <section class="blog-section" aria-label="Blog posts">
+    <div class="wrap">
+      <div class="blog-grid">
+
+        {%- for post in collections.posts %}
+        <article class="blog-card reveal reveal-d{{ loop.index0 % 3 + 1 }}">
+          <div class="blog-card-body">
+            <span class="blog-card-tag {{ post.data.card.style }}">{{ post.data.card.tag }}</span>
+            <h2 class="blog-card-title">{{ post.data.headline }}</h2>
+            <p class="blog-card-desc">{{ post.data.card.text }}</p>
+            <div class="blog-card-meta">
+              <span class="blog-card-read">{{ post.data.readTime }}</span>
+              <a href="{{ post.url | cleanUrl }}" class="blog-card-link">
+                Read article
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>

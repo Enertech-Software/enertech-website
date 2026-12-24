@@ -1,0 +1,9 @@
+.checklist { background: var(--canvas); border: 1.5px solid var(--border-mid); border-radius: var(--r-md); padding: 28px 32px; margin: 2em 0; }
+.checklist-title { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary); margin-bottom: 16px; }
+.checklist ul { padding-left: 0; list-style: none; margin-bottom: 0; }
+.checklist li { font-size: 1rem; line-height: 1.65; color: var(--ink-2); margin-bottom: 0.6em; padding-left: 1.5em; position: relative; }
+.checklist li::before { content: '✓'; position: absolute; left: 0; color: #166534; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .checklist { padding: 24px; }
+}

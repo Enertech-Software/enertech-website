@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {%- set pageTitle = fullTitle or (title + " | " + site.name) %}
+  {%- set pageUrl = site.url + (page.url | cleanUrl) %}
+  {%- set shareImage = site.url + "/assets/share/" + (image or "default") + ".jpg" %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description }}" />
+  {%- if noindex %}
+  <meta name="robots" content="noindex" />
+  {%- endif %}
+  {%- if page.url != "/404.html" %}
+  <link rel="canonical" href="{{ pageUrl }}" />
+  {%- endif %}
+  <link rel="icon" type="image/png" href="/assets/Enertech_favicon.png" />
+  <meta property="og:type" content="{{ "article" if published else "website" }}" />
+  <meta property="og:url" content="{{ pageUrl }}" />
+  <meta property="og:title" content="{{ pageTitle }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:image" content="{{ shareImage }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ site.shareImageAlt[image or "default"] }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ pageTitle }}" />
+  <meta name="twitter:description" content="{{ description }}" />
+  <meta name="twitter:image" content="{{ shareImage }}" />
+  {%- if not noindex %}
+  <script type="application/ld+json">{{ content | schema(page.url, title or fullTitle, description, shareImage, service, published, modified, headline, business) | safe }}</script>
+  {%- endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+{% include "css/site.css" %}
+{% include "css/system.css" %}
+{% if published %}{% include "css/post.css" %}{% endif %}
+{{ page.inputPath | sibling(".css") | safe }}
+{% include "css/small-screens.css" %}
+  </style>
+{% include "partials/analytics-head.njk" %}
+</head>
+<body>
+{% include "partials/header.njk" %}
+
+  <main id="main">
+{{ content | safe }}
+{% if related %}{% include "partials/more.njk" %}{% endif %}
+{% if cta %}{% include "partials/closing.njk" %}{% endif %}
+  </main>
+
+{% if footer == "slim" %}{% include "partials/footer-slim.njk" %}{% else %}{% include "partials/footer.njk" %}{% endif %}
+
+  <script>
+{% include "js/site.js" %}
+  </script>
+{%- set pageJs = page.inputPath | sibling(".js") %}
+{%- if pageJs %}
+  <script>
+{{ pageJs | safe }}
+  </script>
+{%- endif %}
+{% include "partials/analytics-body.njk" %}
+</body>
+</html>

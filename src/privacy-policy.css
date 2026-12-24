@@ -1,0 +1,18 @@
+/* ── PRIVACY CONTENT ── */
+.policy-hero { padding: 80px 0 56px; border-bottom: 1px solid var(--border); }
+.policy-body { padding: 72px 0 120px; }
+.policy-inner { max-width: 720px; }
+.policy-inner h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 48px 0 14px; }
+.policy-inner h2:first-child { margin-top: 0; }
+.policy-inner p { font-size: 1rem; line-height: 1.75; color: var(--secondary); margin-bottom: 16px; }
+.policy-inner p:last-child { margin-bottom: 0; }
+.policy-inner ul { margin: 0 0 16px 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.policy-inner ul li { font-size: 1rem; line-height: 1.65; color: var(--secondary); position: relative; padding-left: 28px; }
+.policy-inner ul li::before { content: '—'; color: var(--border-mid); position: absolute; left: 0; }
+.policy-inner a { color: var(--ink); text-underline-offset: 3px; }
+.policy-inner a:hover { color: var(--secondary); }
+
+@media (max-width: 680px) {
+  .policy-hero { padding: 56px 0 40px; }
+  .policy-body { padding: 48px 0 80px; }
+}

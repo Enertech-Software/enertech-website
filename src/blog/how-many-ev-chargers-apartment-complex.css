@@ -1,0 +1,9 @@
+.sizing-table { width: 100%; border-collapse: collapse; margin: 2em 0; font-size: 0.95rem; }
+.sizing-table th { background: var(--canvas-dark); color: #F9FAFB; padding: 12px 16px; text-align: left; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.sizing-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: top; }
+.sizing-table tr:last-child td { border-bottom: none; }
+.sizing-table tr:nth-child(even) td { background: var(--surface); }
+
+@media (max-width: 900px) {
+  .sizing-table { font-size: 0.875rem; }
+}

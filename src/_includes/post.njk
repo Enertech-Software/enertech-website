@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+  <section class="article-hero" aria-label="Article header">
+    <div class="wrap">
+      <div class="article-hero-inner">
+        <div class="breadcrumb reveal">
+          <a href="/blog">Blog</a>
+          <span class="breadcrumb-sep">›</span>
+          <span>{{ breadcrumb }}</span>
+        </div>
+        <span class="article-tag reveal reveal-d1">{{ tag }}</span>
+        <h1 class="h1 reveal reveal-d1">{{ headline }}</h1>
+        <p class="body-lg reveal reveal-d2">{{ intro }}</p>
+        <div class="article-meta reveal reveal-d3">
+          <span>Enertech</span>
+          <span class="article-meta-dot">·</span>
+          <span>{{ readTime }}</span>
+          <span class="article-meta-dot">·</span>
+          <span>{{ topic }}</span>
+          <span class="article-meta-dot">·</span>
+          <span>{{ "Updated" if modified != published else "Published" }} <time datetime="{{ modified }}">{{ modified | longDate }}</time></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="article-body">
+    <div class="article-wrap">
+
+{{ content | safe }}
+    </div>
+  </article>

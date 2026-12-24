@@ -1,0 +1,7 @@
+.flow-steps { display: flex; flex-direction: column; gap: 0; margin: 2em 0; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+.flow-step { display: grid; grid-template-columns: 48px 1fr; gap: 0; background: var(--surface); border-bottom: 1px solid var(--border); }
+.flow-step:last-child { border-bottom: none; }
+.flow-step-num { background: var(--canvas-dark); color: rgba(255,255,255,0.6); font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.flow-step-content { padding: 20px 24px; }
+.flow-step-content strong { display: block; font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.flow-step-content span { font-size: 0.9rem; color: var(--secondary); line-height: 1.5; }

@@ -1,0 +1,57 @@
+/* Shared by every blog article. */
+
+:root { --article-max: 740px; }
+.article-hero { background: var(--canvas-dark); color: #F9FAFB; padding: 80px 0 72px; }
+.article-hero-inner { max-width: var(--article-max); }
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+.breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+.breadcrumb a:hover { color: rgba(255,255,255,0.8); }
+.breadcrumb-sep { opacity: 0.4; }
+.article-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); margin-bottom: 20px; }
+.article-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.06; color: #F9FAFB; margin-bottom: 20px; }
+.article-hero .body-lg { color: rgba(249,250,251,0.72); margin-bottom: 28px; }
+.article-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.8rem; color: rgba(255,255,255,0.45); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; }
+.article-meta-dot { opacity: 0.4; }
+.article-wrap { max-width: var(--article-max); margin: 0 auto; padding: 0 40px; }
+.article-body { padding: 64px 0 80px; }
+.article-body p { font-size: 1.05rem; line-height: 1.78; color: var(--ink-2); margin-bottom: 1.5em; }
+.article-body h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); margin-top: 2.5em; margin-bottom: 0.75em; }
+.article-body h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-top: 1.75em; margin-bottom: 0.5em; }
+.article-body ul, .article-body ol { padding-left: 1.5em; margin-bottom: 1.5em; }
+.article-body li { font-size: 1.05rem; line-height: 1.75; color: var(--ink-2); margin-bottom: 0.4em; }
+.article-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0,0,0,0.25); transition: text-decoration-color 0.2s; }
+.article-body a:hover { text-decoration-color: var(--ink); }
+.article-body strong { font-weight: 700; color: var(--ink); }
+.callout { background: var(--canvas-dark); color: #F9FAFB; border-radius: var(--r-lg); padding: 36px 40px; margin: 2.5em 0; }
+.callout p { color: rgba(249,250,251,0.82); font-size: 1rem; margin-bottom: 0.75em; }
+.callout p:last-of-type { margin-bottom: 20px; }
+.callout strong { color: #F9FAFB; }
+.callout-title { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; color: #F9FAFB; margin-bottom: 12px; }
+.article-body .btn { color: var(--ink); text-decoration: none; margin-top: 4px; }
+.callout .risk { color: rgba(255,255,255,0.55); margin-top: 10px; }
+.compare-table tr:last-child td { border-bottom: none; }
+.info-box { background: #EEF7EE; border-radius: var(--r-md); padding: 28px 32px; margin: 2em 0; }
+.info-box-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #166534; margin-bottom: 12px; }
+.info-box p { font-size: 0.95rem; line-height: 1.7; color: #14532D; margin-bottom: 0.6em; }
+.info-box p:last-child { margin-bottom: 0; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 2em 0; }
+.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 24px 20px; text-align: center; }
+.stat-num { font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+.stat-label { font-size: 0.82rem; color: var(--secondary); margin-top: 6px; line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .article-wrap { padding: 0 24px; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .article-hero { padding: 60px 0 52px; }
+  .callout { padding: 28px 24px; }
+  .info-box { padding: 24px; }
+  .stat-row { grid-template-columns: 1fr; }
+}
+
+/* Wide tables scroll inside the article on phones */
+@media (max-width: 680px) {
+  .article-wrap table { display: block; overflow-x: auto; }
+}
