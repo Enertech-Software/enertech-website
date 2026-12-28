@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {#- A page with its own design: no site header, footer or shared styles #}
+  {%- set pageUrl = site.url + (page.url | cleanUrl) %}
+  {%- set shareImage = site.url + "/assets/share/default.jpg" %}
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ description }}" />
+  <link rel="canonical" href="{{ pageUrl }}" />
+  <link rel="icon" type="image/png" href="/assets/Enertech_favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ pageUrl }}" />
+  <meta property="og:title" content="{{ fullTitle }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:image" content="{{ shareImage }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+{{ page.inputPath | sibling(".css") | safe }}
+  </style>
+{% include "partials/analytics-head.njk" %}
+</head>
+<body>
+{{ content | safe }}
+  <script>
+{{ page.inputPath | sibling(".js") | safe }}
+  </script>
+{% include "partials/analytics-body.njk" %}
+</body>
+</html>
