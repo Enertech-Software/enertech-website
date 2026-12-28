@@ -54,6 +54,10 @@ The blog page, sitemap, related links, and search data update themselves.
 
 Write internal links without a slash at the end: `/hoa`, not `/hoa/`.
 
+## The EV questions page
+
+`/ev-questions` is the Drive Clean Colorado education page. It has its own design (no site header or footer), so it uses `src/_includes/standalone.njk`, with `src/ev-questions.html`, `.css` and `.js`. The `.css` file is compiled Tailwind: a class that isn't already in it does nothing.
+
 ## Not part of the build
 
 `ads/` holds landing pages that are not published. Nothing in it is built or deployed.
